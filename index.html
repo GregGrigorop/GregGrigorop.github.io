@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | AI researcher and engineer</title>
+<meta name="description" content="AI researcher and engineer. Seven years of machine learning work in London, now a PhD researcher in Computer Science & Engineering at Santa Clara University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2F5F6;
+    --panel: #FFFFFF;
+    --ink: #13262F;
+    --muted: #55676F;
+    --rule: #D5DDE0;
+    --athens: #2A6FB5;      /* Aegean blue  */
+    --london: #C4382F;      /* signal red   */
+    --santaclara: #C98A00;  /* amber        */
+    --link: #1B5E8C;
+    --display: Georgia, "Times New Roman", Times, serif;   /* headings: same font as your name */
+    --heading: #24527A;     /* light navy for headings */
+    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --side: 270px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 17px/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--santaclara); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+  h1, h2, h3, h4 { color: var(--heading); }
+  p { margin: 0 0 1em; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Sidebar ---------- */
+  .side {
+    position: fixed; inset: 0 auto 0 0; width: var(--side);
+    background: var(--ink); color: #E6EDEF;
+    padding: 36px 28px; display: flex; flex-direction: column; gap: 28px;
+    overflow-y: auto;
+  }
+  .side a { color: inherit; text-decoration: none; }
+  .side .who { font: 700 1.4rem/1.15 Georgia, "Times New Roman", Times, serif; }
+  .side .role { color: #A9BBC2; font-size: .9rem; margin-top: 6px; }
+  .side nav a {
+    display: block; padding: 5px 0 5px 14px; font-size: .95rem; color: #C6D3D8;
+    border-left: 3px solid transparent;
+  }
+  .side nav a:hover, .side nav a.here { color: #fff; border-left-color: var(--santaclara); }
+  .side .reach { margin-top: auto; font-size: .88rem; line-height: 1.9; }
+  .side .reach a { text-decoration: underline; text-decoration-color: #5F7882; }
+  .side .reach a:hover { text-decoration-color: #fff; }
+
+  /* ---------- Main ---------- */
+  main { margin-left: var(--side); padding: 0 56px 96px; }
+  .wrap { max-width: 760px; }
+  section { padding-top: 76px; }
+  section > h2 { font-size: 2rem; font-weight: 700; letter-spacing: 0; margin-bottom: 8px; }
+  section > .lede { color: var(--muted); margin-bottom: 28px; max-width: 62ch; }
+
+  /* ---------- Hero ---------- */
+  #home { padding-top: 56px; }
+  #home h1 { font: 700 clamp(2.6rem, 6vw, 3.2rem)/1.1 Georgia, "Times New Roman", Times, serif; letter-spacing: 0; }
+  #home .intro { font-size: 1.3rem; line-height: 1.45; margin: 22px 0 0; max-width: 34em; text-align: justify; }
+
+  /* Vertical route: a coloured line runs down the left, one stop per place */
+  .route { margin: 44px 0 36px; max-width: 34em; }
+  .route .leg { position: relative; padding: 0 0 26px 40px; }
+  .route .leg:last-child { padding-bottom: 0; }
+  .route .leg::before {            /* the line */
+    content: ""; position: absolute; left: 6px; top: 9px; bottom: -9px; width: 6px; background: var(--c);
+  }
+  .route .leg:last-child::before { bottom: -30px; border-radius: 0 0 3px 3px; }   /* the route ends a little below the last place */
+  .route .leg::after {             /* the stop */
+    content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--paper); border: 5px solid var(--c);
+  }
+  .route .city { font: 700 1.25rem/1.1 var(--display); color: var(--heading); }
+  .route .years { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+  .route .what { font-size: .97rem; line-height: 1.45; margin-top: 4px; }
+
+  .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .btn {
+    display: inline-block; padding: 9px 16px; border: 1.5px solid var(--ink); border-radius: 999px;
+    color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; background: transparent;
+  }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn.solid { background: var(--ink); color: #fff; }
+  .btn.solid:hover { background: var(--link); border-color: var(--link); }
+  .contact-row .btn.solid { background: #0A66C2; border-color: #0A66C2; }              /* LinkedIn blue */
+  .contact-row .btn.solid:hover { background: #004182; border-color: #004182; }
+
+  /* ---------- Achievements ---------- */
+  .wins { margin-top: 18px; max-width: 68ch; }
+  .wins li { padding: 14px 0 14px 26px; position: relative; border-bottom: 1.5px solid #D4665D; }
+  .wins li::before {
+    content: ""; position: absolute; left: 2px; top: 1.45em; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--santaclara);
+  }
+  .wins strong { font-weight: 600; }
+
+  /* ---------- Experience: route line ---------- */
+  .line { --c: var(--london); margin-top: 34px; }
+  .line.sc { --c: var(--santaclara); }
+  .line.ath { --c: var(--athens); }
+  .line > h3 {
+    font-size: 1.25rem; font-weight: 700; color: #fff; background: var(--c);
+    display: inline-block; padding: 6px 14px; border-radius: 6px 6px 6px 0;
+  }
+  .line > h3 span { font-weight: 400; opacity: .9; margin-left: 8px; font-size: .95rem; }
+  .stops { border-left: 6px solid var(--c); margin-left: 0; padding: 8px 0 4px; }
+  .stop { position: relative; padding: 18px 0 10px 30px; }
+  .stop::before {
+    content: ""; position: absolute; left: -12px; top: 23px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--paper); border: 5px solid var(--c);
+  }
+  .stop h4 { font: 700 1.25rem/1.3 var(--display); margin: 0; }
+  .stop h4 .co { display: block; color: #B36B00; }   /* organisation name, on its own line above the role */
+  .stop .meta { color: var(--muted); font-size: .92rem; margin: 2px 0 8px; }
+  .stop .meta b { font-weight: 700; }   /* dates */
+  .stop ul li { padding-left: 16px; position: relative; margin: 5px 0; font-size: .97rem; max-width: 70ch; }
+  .stop ul li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 2px; background: var(--muted); }
+  .stop.minor { padding-top: 10px; padding-bottom: 4px; }
+  .stop.minor::before { top: 15px; }   /* same size as the other stops */
+  .stop.minor h4 { font-size: 1.12rem; font-weight: 700; }
+
+  /* ---------- Education / Publications ---------- */
+  .entry { padding: 20px 0; border-top: 1px solid var(--rule); max-width: 70ch; }
+  .entry h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 2px; }
+  .entry .meta { color: var(--muted); font-size: .93rem; margin-bottom: 8px; }
+  .entry p:last-child { margin-bottom: 0; }
+  .tag {
+    display: inline-block; font-size: .8rem; font-weight: 500; padding: 2px 9px; border-radius: 999px;
+    background: #E3EAED; color: var(--ink); margin: 0 4px 4px 0;
+  }
+  .tag.peer { background: #F6E7BF; }
+
+  #education .entry { border: 0; border-radius: 10px; padding: 24px 28px; margin: 16px 0 0; max-width: none; }
+  #education .entry { background: #E4EEF7; }
+  #education .entry h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 4px; }
+  #education .entry .meta { margin-bottom: 10px; }
+
+  /* ---------- Projects ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; }
+  .card h3 { font-size: 1.02rem; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+  .card h3 a { color: inherit; }
+  .card p { font-size: .9rem; color: var(--muted); margin: 0 0 8px; }
+
+  /* ---------- Skills ---------- */
+  .skills { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px 20px; max-width: 72ch; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; font-size: .97rem; }
+
+  /* ---------- Contact ---------- */
+  #contact .box {
+    background:
+      linear-gradient(to right, #47728A 40%, rgba(71,114,138,0) 100%),
+      repeating-linear-gradient(135deg, rgba(240,200,110,.55) 0 1px, transparent 1px 15px),
+      #47728A;
+    color: #FFFFFF; border-radius: 10px; padding: 32px; margin-top: 20px;
+  }
+  #contact .box a { color: #fff; }
+  #contact dl { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px 16px; margin: 0; }
+  #contact dt { color: #DCE8EE; }
+  #contact dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+
+  /* ---------- Views, photo, languages ---------- */
+  section.off { display: none; }
+  .side nav .pages { margin-top: 14px; padding-top: 14px; border-top: 1px solid #34505B; }
+  .portrait { object-fit: cover; }
+  .portrait.round {
+    float: right; width: 240px; height: 240px; border-radius: 50%;
+    margin: 0 0 16px 28px; border: 5px solid var(--panel); box-shadow: 0 0 0 1.5px var(--rule);
+  }
+  .portrait.wide {
+    display: block; width: 100%; height: auto; max-height: 560px; border-radius: 10px; margin: 0 0 36px;
+    object-fit: contain;   /* the whole picture is always shown, never cropped; no coloured side areas */
+  }
+  .route { clear: both; }
+  /* Round photo: beside your name; the intro and everything below use the full width */
+  #home:has(> .portrait.round) { display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: 36px; }
+  #home.off, #home.off:has(> .portrait.round) { display: none; }   /* the home page stays hidden while another page is open */
+  #home:has(> .portrait.round) > * { grid-column: 1 / -1; }
+  #home:has(> .portrait.round) > h1 { grid-column: 1; grid-row: 1; align-self: center; }
+  #home:has(> .portrait.round) > .intro { max-width: none; }
+  #home > .portrait.round { grid-column: 2; grid-row: 1; float: none; margin: 0 0 8px; }
+  .skillsets { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+  .skillset { display: grid; grid-template-columns: 12em minmax(0, 1fr); gap: 20px; align-items: start; background: var(--panel); border: 1px solid var(--rule); border-left: 6px solid var(--c); border-radius: 8px; padding: 18px 22px; }
+  .skillset h3 { font-size: 1.2rem; font-weight: 700; color: var(--c); }
+  .skillset ul { display: flex; flex-wrap: wrap; gap: 7px; }
+  .skillset li { font-size: .9rem; font-weight: 500; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--c) 10%, white); border: 1px solid color-mix(in srgb, var(--c) 26%, white); }
+  .langs { display: grid; gap: 30px; margin-top: 24px; }
+  .lang { display: grid; grid-template-columns: 15em 1fr; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-top: 6px solid var(--c); border-radius: 8px; overflow: hidden; }
+  .lang > div:first-child { padding: 22px 0 20px 24px; }
+  /* The pictures overlap and fade into one another, and into the card on the left */
+  .weave { display: flex; height: 230px; }
+  .weave img {
+    flex: 1 1 0; width: 0; min-width: 0; height: 100%; object-fit: cover; margin-left: -16%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%, #000 62%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 38%, #000 62%, transparent 100%);
+  }
+  .weave img:first-child { margin-left: 0; }
+  .weave img:last-child {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%);
+            mask-image: linear-gradient(to right, transparent 0, #000 38%);
+  }
+  .lang h3 { font-size: 1.9rem; font-weight: 700; }
+  .lang .level { font: 600 1.05rem/1.3 var(--display); margin: 8px 0 2px; }
+  .lang p { color: var(--muted); font-size: .92rem; margin: 0; }
+
+  /* ---------- Ask, impact strip ---------- */
+  .ask { background: var(--panel); border-left: 5px solid var(--santaclara); border-radius: 0 8px 8px 0; padding: 12px 18px; margin: 22px 0 20px; max-width: 40em; }
+  .impact { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 28px; margin: 44px 0 0; border-top: 3px solid var(--ink); }
+  .impact div { grid-column: span 2; padding: 16px 0 18px; border-bottom: 1px solid var(--rule); }
+  .impact div:nth-child(n+4) { grid-column: span 3; }
+  .impact b { display: block; font: 700 2.1rem/1.1 var(--display); letter-spacing: 0; margin-bottom: 4px; }
+  .impact div:nth-child(1) b { color: #C4382F; }
+  .impact div:nth-child(2) b { color: #A63A60; }
+  .impact div:nth-child(3) b { color: #7B4A8E; }
+  .impact div:nth-child(4) b { color: #4C5FA9; }
+  .impact div:nth-child(5) b { color: #2A6FB5; }
+  .impact span { font-size: .92rem; line-height: 1.4; color: var(--muted); display: block; }
+
+  /* ---------- Building and innovating ---------- */
+  .built { background: #24495A; color: #E3ECEF; border-radius: 10px; padding: 8px 30px; }
+  .built li { display: grid; grid-template-columns: 7.5em 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid #3F6577; }
+  .built li:first-child { border-top: 0; }
+  .built b { font: 700 1rem/1.6 var(--display); color: #EDB94C; }
+  .built strong { font-weight: 600; color: #fff; }
+
+  /* ---------- Research ---------- */
+  .prose { max-width: 66ch; font-size: 1.08rem; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .gallery figure { margin: 0; }
+  .gallery figure:first-child { grid-column: 1 / -1; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+  .gallery figure:first-child img { aspect-ratio: 16 / 9; }
+  .gallery figcaption { font-size: .88rem; color: var(--muted); margin-top: 6px; }
+
+  /* ---------- Flagship projects ---------- */
+  .flag { background: var(--panel); border: 1px solid var(--rule); border-top: 6px solid var(--c); border-radius: 10px; padding: 24px 26px 20px; margin-bottom: 16px; }
+  .flag h3 { font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; }
+  .flag dl { display: grid; grid-template-columns: 6em 1fr; gap: 8px 16px; margin: 0 0 14px; }
+  .flag dt { font-weight: 600; color: var(--c); }
+  .flag dd { margin: 0; }
+  .flag .go { margin: 14px 0 4px; }
+  .sub { font-size: 1.3rem; font-weight: 700; margin: 40px 0 12px; }
+  .more li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 9px 0; border-top: 1px solid var(--rule); }
+  .more li:last-child { border-bottom: 1px solid var(--rule); }
+  .more strong { font-weight: 500; }
+  .more span { color: var(--muted); font-size: .88rem; text-align: right; }
+
+  /* Recommendations and languages may use more width than the text column */
+  .wide { width: min(1040px, calc(100vw - var(--side) - 112px)); }
+
+  /* ---------- Recommendations ---------- */
+  .recs { margin-top: 28px; }
+  .rec { width: 66%; margin: 0 0 -24px; position: relative; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; box-shadow: 0 8px 22px rgba(19, 38, 47, .09); }
+  .rec:nth-child(even) { margin-left: auto; }
+  .rec:last-child { margin-bottom: 0; }
+  .rec img { width: 100%; display: block; border-radius: 6px; }
+  .rec figcaption { padding: 12px 4px 2px; line-height: 1.35; }
+  .rec figcaption span { display: block; }
+  .rec .person { font: 600 1.05rem/1.3 var(--display); color: var(--ink); }
+  .rec .role { font-size: .93rem; color: var(--muted); }
+  .rec:nth-child(even) figcaption { text-align: right; }   /* keeps the caption clear of the next card */
+  .rec .org { font-size: .93rem; font-weight: 600; color: #B36B00; }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 900px) {
+    .side {
+      position: sticky; top: 0; z-index: 5; width: auto; inset: auto;
+      flex-direction: row; align-items: center; gap: 18px; padding: 10px 18px; overflow: visible;
+    }
+    .side .who { font-size: 1.05rem; white-space: nowrap; }
+    .side .role, .side .reach { display: none; }
+    .side nav { overflow-x: auto; }
+    .side nav { display: flex; }
+    .side nav ul { display: flex; gap: 4px; }
+    .side nav .pages { margin: 0 0 0 8px; padding: 0 0 0 8px; border-top: 0; border-left: 1px solid #34505B; }
+    #home:not(.off):has(> .portrait.round) { display: block; }
+    .portrait.round { float: none; display: block; width: 170px; height: 170px; margin: 0 0 18px; }
+    #home > .portrait.round { margin: 0 0 18px; }
+    .portrait.wide { max-height: 440px; margin-bottom: 26px; }
+    .gallery { grid-template-columns: 1fr; }
+    .skillset, .lang { grid-template-columns: 1fr; gap: 10px; }
+    .weave { height: 170px; }
+    .impact { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+    .impact div, .impact div:nth-child(n+4) { grid-column: auto; }
+    .impact b { font-size: 1.6rem; }
+    .built li, .flag dl { grid-template-columns: 1fr; gap: 2px; }
+    .flag dd { margin-bottom: 8px; }
+    .more li { flex-direction: column; gap: 0; }
+    .more span { text-align: left; }
+    .rec { width: 100%; margin: 0 0 16px; }
+    .rec:nth-child(even) figcaption { text-align: left; }
+    .wide { width: auto; }
+    .langs { gap: 20px; }
+    .side nav a { white-space: nowrap; padding: 6px 8px; border-left: 0; border-bottom: 3px solid transparent; font-size: .9rem; }
+    .side nav a:hover, .side nav a.here { border-bottom-color: var(--santaclara); }
+    html { scroll-padding-top: 64px; }
+    main { margin-left: 0; padding: 0 20px 72px; }
+    section { padding-top: 56px; }
+    #home { padding-top: 44px; }
+    .skills, #contact dl { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd, #contact dd { margin-bottom: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { .side { display: none; } main { margin: 0; } }
+
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     HOW TO EDIT
+     Your personal details (name, links, photo, organisation names,
+     advisor, project links, Hugging Face Spaces, recommendations) all
+     live in my-info.js, next to this file. Edit them there only.
+     This file holds the page layout and the wording of each section.
+     ===================================================================== -->
+
+<aside class="side">
+  <div>
+    <a class="who" href="#home" data-info="name">Your Name</a>
+    <div class="role" data-info="headline">AI researcher and engineer</div>
+  </div>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#publications">Publications &amp; Presentations</a></li>
+      <li><a href="#achievements">Selected achievements</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#building">Building and innovating</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <!-- These open as separate pages -->
+    <ul class="pages">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#github">GitHub projects</a></li>
+      <li data-optional="huggingface" hidden><a href="#huggingface">Hugging Face Spaces</a></li>
+      <li><a href="#projects">Personal projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#languages">Spoken languages</a></li>
+      <li><a href="#recommendations">Recommendations</a></li>
+    </ul>
+  </nav>
+  <div class="reach">
+    <a href="https://www.linkedin.com/in/your-handle" data-info-href="linkedin">LinkedIn</a><br>
+    <a href="https://github.com/your-handle" data-info-href="github">GitHub</a>
+  </div>
+</aside>
+
+<main>
+<div class="wrap">
+
+  <!-- ============================ HOME ============================ -->
+  <section id="home" data-view="home">
+    <!-- PHOTO: file name and style (wide or round) are set in my-info.js -->
+    <img id="portrait" class="portrait wide" src="photo.jpg" alt="Portrait" onerror="this.remove()">
+    <h1 data-info="name">Your Name</h1>
+    <p class="intro">I spent 7+ years building machine learning and generative AI products in London, at startups, a fintech unicorn which became 
+      the 2nd largest private AI acquisition in UK history (Onfido), a hypergrowth challenger bank, UBS, BP (Gen AI squad), Infosys.
+      I was also handpicked by the Onfido CEO and co-founder to join his second startup as one of the very first few people and reported directly
+      to him. I am still an AI/ML advisor there. I was then invited to the Silicon Valley for a conference, fell in love with everything about the
+      place in 5 minutes and decided to pack my life in London in no time and move to the Valley just 4 months later to conduct cutting-edge and 
+      super-exciting research! So I am now a PhD AI researcher in Computer Science &amp; Engineering at the Santa Clara University,
+       building HPC-powered deep learning architectures for traffic safety (with additional promising research ventures in the works).</p>
+
+    <p class="ask"><strong>Currently seeking:</strong> <span data-info="currentlySeeking">an AI research internship for summer 2027, on CPT.</span></p>
+
+
+    <div class="contact-row">
+      <a class="btn solid" href="https://www.linkedin.com/in/your-handle" data-info-href="linkedin">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/your-handle" data-info-href="github">GitHub</a>
+      <a class="btn" href="#contact">All contact details</a>
+    </div>
+
+    <div class="impact">
+      <div><b>$650M</b><span>exit of the AI startup whose ML team I was part of, one of the most successful in UK history</span></div>
+      <div><b>€900K</b><span>raised for a startup three months after moving to London</span></div>
+      <div><b>£500K+</b><span>in client deals secured through my ML work at a fintech unicorn</span></div>
+      <div><b>Forbes 30U30</b><span>founder handpicked me as one of his startup's first hires</span></div>
+      <div><b>6 months</b><span>from landing in the US to a peer-reviewed poster at the BayLearn ML Symposium '26</span></div>
+    </div>
+
+    <div class="route" role="img" aria-label="Career route, most recent first: Silicon Valley from 2026, London 2018 to 2025, Greece 2002 to 2017">
+      <div class="leg" style="--c: var(--santaclara)">
+        <div class="city">Silicon Valley</div>
+        <div class="years">2026 to now</div>
+        <div class="what">PhD in AI, Computer Science &amp; Engineering</div>
+      </div>
+      <div class="leg" style="--c: var(--london)">
+        <div class="city">London</div>
+        <div class="years">2018 to 2025</div>
+        <div class="what">Data science, ML and generative AI across startups/scaleups, fintech, banking, huge enterprises</div>
+      </div>
+      <div class="leg" style="--c: var(--athens)">
+        <div class="city">Greece</div>
+        <div class="years">2002 to 2017</div>
+        <div class="what">Mechanical / Aeronautical engineering, shipping, running businesses</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PUBLICATIONS & PRESENTATIONS ================ -->
+  <section id="publications" data-view="home">
+    <h2>Publications &amp; Presentations</h2>
+    <!-- To add another item, copy one whole <div class="entry">…</div> block. -->
+    <div class="entry">
+      <h3>From Loop Detectors to Connected Vehicles: Hard-Braking Crash Prediction on Real Trajectories</h3>
+      <div class="meta"><span data-info="posterAuthors">[Your Name], [Co-author name]</span>. BayLearn ML Symposium, Santa Clara, October 2026</div>
+      <span class="tag" style="background-color: lightblue;">BayLearn ML Symposium 2026</span><span class="tag peer">Peer-reviewed abstract</span><span class="tag">Poster presentation</span>
+      <p style="margin-top:10px"><a href="#research">About this research</a></p>
+    </div>
+  </section>
+
+  <!-- ======================== ACHIEVEMENTS ======================== -->
+  <section id="achievements" data-view="home">
+    <h2>Selected achievements</h2>
+    <ul class="wins">
+      <li><strong>Hand-picked by a Forbes 30 Under 30 founder</strong> as one of the first few people at his startup.</li>
+      <li><strong>Peer-reviewed poster accepted at the BayLearn ML Symposium 2026</strong>, six months after arriving in the US.</li>
+      <li><strong>Passed all three preliminary PhD exams on the first try</strong>, nine months into the PhD and with no prior degree in computer science or engineering.</li>
+      <li><strong>Member of the ML team behind a $650M exit</strong>, one of the most successful AI startup exits in UK history.</li>
+      <li><strong>Helped launch Lambda-sat from the ISS</strong>, a CubeSat for testing space radiation conditions, as a volunteer project manager.</li>
+      <li><strong>Secured £500,000+ deals through ML work</strong> and established the company-wide ground truth at Europe's top fintech.</li>
+      <li><strong>Secured an asset financing agreement of almost €1 million</strong> three months after moving to London.</li>
+      <li><strong>Held four AI positions at the same time</strong> across sectors: Research Engineer, Data Scientist (two roles) and ML Advisor.</li>
+      <li><strong>Selected as an AI mentor</strong> by a global consulting firm and by multiple graduates, among numerous candidates.</li>
+      <li><strong>Delivered five concurrent projects within a month</strong> to meet tight deadlines at a hypergrowth challenger bank.</li>
+    </ul>
+  </section>
+
+  <!-- ========================= EXPERIENCE ========================= -->
+  <section id="experience" data-view="home">
+    <h2>Experience</h2>
+
+
+    <div class="line sc">
+      <h3>Silicon Valley <span>2026 to now</span></h3>
+      <div class="stops">
+        <div class="stop">
+          <h4><span class="co">Santa Clara University, Computer Science &amp; Engineering</span>PhD researcher in AI, Graduate Research and Teaching Assistant</h4>
+          <div class="meta"><b>January 2026 - present</b></div>
+          <ul>
+            <li>Built and benchmarked numerous deep learning architectures with distributed multi-GPU training on the HPC cluster.</li>
+            <li>Fully funded summer Research Assistant and full-time Teaching Assistant for the Machine Learning, Intro to Programming and Computer Architecture labs.</li>
+            <li>Grader for the Deep Learning course and HPC Center Specialist.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="line">
+      <h3>London <span>2018 to 2025</span></h3>
+      <div class="stops">
+        <div class="stop">
+          <h4><span class="co"><span data-info="companies.consulting2025">[Global consulting company]</span></span>Senior Data Scientist / AI Consultant</h4>
+          <div class="meta"><b>January 2025 - October 2025</b></div>
+          <ul>
+            <li>Led the creation and deployment of text-to-Python generative AI apps for pricing trading instruments (Claude, OpenAI, Dash).</li>
+            <li>Built a proprietary text-to-SQL LLM evaluation framework for oil balances insights, working closely with top management.</li>
+            <li>Deployed an LLM-based text-to-code and text-to-graph web app for ship tracking insights, ingesting data from numerous sources.</li>
+            <li>Improved an LLM app that scrapes oil and gas operational data, cutting the time needed from 2 days to 45 minutes.</li>
+            <li>Deployed a CV-to-candidate-profile small language model app (Phi-4 on Azure AI Foundry), cutting the time from 4 hours to 10 minutes.</li>
+          </ul>
+        </div>
+        <div class="stop">
+          <h4><span class="co"><span data-info="companies.bank">[Bulge bracket bank]</span></span>Data Scientist</h4>
+          <div class="meta"><span data-info="companies.aiConsulting">[global AI consulting company]</span><b>October 2022 - July 2023 (UBS) / October 2022 - February 2024 (Synechron)</b></div>
+          <ul>
+            <li>Built a Docker-based pipeline and generated synthetic data with ML to benchmark the compute requirements of modelling scenarios.</li>
+            <li>Built data mesh demos with pipelines and interactive plots that helped top management secure funding under tight deadlines.</li>
+            <li>Explored feature stores for Wealth Management (SQL, Python, Feathr) and validated proofs of concept for Private Clients, Investment Banking and Infrastructure.</li>
+            <li>Contributed to MLOps: CI pipeline secret management, a workflow framework and a GitLab pipeline running boosting models.</li>
+            <li>At Synechron: automated a manual workload summarisation process with LLMs and LangChain (32 hours down to 5 minutes), produced LLM-powered competitor analysis for the CEO, worked with the global Head of AI on generative AI client proofs of concept, applied topic modelling to emails to identify leadership priorities, and mentored graduates.</li>
+          </ul>
+        </div>
+        <div class="stop">
+          <h4><span class="co"><span data-info="companies.searchStartup">[Intelligent search engines startup]</span></span>Research Engineer</h4>
+          <div class="meta"><b>September 2022 - December 2022</b> (part-time)</div>
+          <ul>
+            <li>Built and deployed an end-to-end interactive sentiment analysis app: scraping, named entity recognition and dynamic knowledge graphs.</li>
+            <li>Built text classification models on AWS, raising evaluation metrics from 65% to 95% and cutting GPU training cost and runtime by 90% through data engineering; tackled class imbalance and enabled deployment.</li>
+            <li>Used Kubeflow on AWS across the model lifecycle and informed product decisions that secured consistent clients.</li>
+          </ul>
+        </div>
+        <div class="stop">
+          <h4><span class="co"><span data-info="companies.edtechStartup">[EdTech and creator economy startup]</span></span>Data Scientist / Software Engineer (& AI/ML Advisor)</h4>
+          <div class="meta"><b>October 2021 - present</b> (AI/ML Advisor since July '22)</div>
+          <ul>
+            <li>Reported directly to the Forbes 30 Under 30 CEO and worked through the constant challenges of an early-stage startup.</li>
+            <li>Created cross-platform fan ranking systems and user insight prototypes to boost product discovery and client acquisition.</li>
+            <li>Built an OCR extraction and document processing mechanism for competitor analysis; attended client meetings to map goals.</li>
+            <li>Clustered creators for targeted marketing and built a Twitter API solution to contact marketing-qualified leads at scale.</li>
+            <li>Built JavaScript and PHP features, opened and reviewed pull requests, fixed bugs and contributed to feature testing.</li>
+          </ul>
+        </div>
+        <div class="stop">
+          <h4><span class="co"><span data-info="companies.challengerBank">[High-growth challenger bank, SME banking]</span></span>Data Analyst/Scientist</h4>
+          <div class="meta"><b>June 2021 - October 2021</b></div>
+          <ul>
+            <li>Led mortgage loan application clustering and built Python and SQL solutions for unstructured data under tight deadlines.</li>
+            <li>Wrote advanced SQL Server queries generating insights for Deposits, Asset Finance, Commercial Mortgages and Operations.</li>
+            <li>Used time series data to define the chronological order of loan application stages.</li>
+          </ul>
+        </div>
+        <div class="stop">
+          <h4><span class="co"><span data-info="companies.fintechUnicorn">[AI fintech unicorn, identity and biometrics verification]</span></span>Data Analyst (ML), Automated Fraud Research & Biometrics / Product Ops</h4>
+          <div class="meta"><b>July 2019 - November 2020</b></div>
+          <ul>
+            <li>Automated labelling data collection, cutting the time from 2.5 hours to 4 minutes and enabling a crucial model to reach production.</li>
+            <li>Helped secure client deals worth £500K+ for newly rolled out products by providing time-critical metrics to stakeholders.</li>
+            <li>Automated model evaluation (90% less time) and established the best ground truth by combining disparate data and QA labels.</li>
+            <li>Led the company's most crucial data analysis project, comparing models to humans, and presented it to senior leadership.</li>
+            <li>Ran model threshold analysis, assessed SDK and API model performance and built classifier evaluation dashboards.</li>
+          </ul>
+        </div>
+        <div class="stop">
+          <h4><span class="co"><span data-info="companies.ecommerceStartup">[E-commerce and 3PL startup]</span></span>Product Analyst, Ops Analyst & Internal Consultant</h4>
+          <div class="meta"><b>August 2018 - April 2019</b></div>
+          <ul>
+            <li>Raised €900K to finance a packaging machine with no prior experience and under tough financial conditions: defined the strategy, negotiated with high street banks and finance providers, and improved the terms several times.</li>
+            <li>Led the investment appraisal from my second day, using NPV and IRR, and met a tight deadline.</li>
+            <li>Labelled 300K products (SQL, Excel) to assess customer churn and online shop integrations.</li>
+            <li>Cut £40,000 from the cost of two air compressors through engineering knowledge, market research and negotiation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="line ath">
+      <h3>Greece <span>2002 to 2017</span></h3>
+      <div class="stops">
+        <div class="stop">
+          <h4><span class="co"><span data-info="companies.shippingGroup">[Dry bulk shipping group]</span></span>Junior Superintendent Engineer</h4>
+          <div class="meta"><b>March 2017 - December 2017</b></div>
+          <ul>
+            <li>Supported six ships, gained sea experience, resolved ISM Code issues and ordered $100K+ of spares from global vendors.</li>
+          </ul>
+        </div>
+        <div class="stop minor">
+          <h4><span class="co">Hellenic Air Force</span>Military service (Intelligence Safety Agency & Military Court)</h4>
+          <div class="meta"><b>2015 - 2016</b></div>
+          <ul>
+            <li>Handled classified information</li>
+          </ul>
+        </div>
+        <div class="stop minor">
+          <h4><span class="co"><span data-info="companies.constructionCompany">[Construction and commercial company]</span></span>Partial owner and real estate investor</h4>
+          <div class="meta"><b>2004 - 2011</b></div>
+        </div>
+        <div class="stop minor">
+          <h4><span class="co"><span data-info="companies.footballClub">[Professional football club, first and second Greek league division]</span></span>Operations Manager & contract negotiations</h4>
+          <div class="meta"><b>2003 - 2010</b></div>
+        </div>
+        <div class="stop minor">
+          <h4><span class="co"><span data-info="companies.iceCreamFranchise">[Ice cream franchise]</span></span>Ran three outlets</h4>
+          <div class="meta"><b>2002 - 2011</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= EDUCATION ========================== -->
+  <section id="education" data-view="home">
+    <h2>Education</h2>
+    <div class="entry">
+      <h3>PhD in AI, Computer Science &amp; Engineering</h3>
+      <div class="meta">Santa Clara University, 2026 to present. Advisor: <span data-info="advisor">[Advisor name]</span></div>
+      <p>Directed research: novel deep learning architectures that map complex non-linear traffic dynamics and spatial dependencies across urban networks, and that improve road safety by anticipating traffic anomalies before they happen.</p>
+    </div>
+    <div class="entry">
+      <h3>Integrated MSc (five-year Dipl.-Ing.), Mechanical Engineering</h3>
+      <div class="meta">Aristotle University of Thessaloniki. Specialization: Energy, Aeronautics and Engines. 317 ECTS, grade 7.08/10</div>
+      <p>Diploma thesis, graded 10/10: <em>Novel Optimization Method for Aircraft Engine Selection and Aviation Management</em>. Third longest in the department's history and the one with the most references: 60,923 words, 300 pages, 130 references.</p>
+      <p>Optional student project, graded 10/10: <em>Evaluation and Selection of Suppliers: The Combination of Analytic Hierarchy Process (AHP) and Linear Programming</em>.</p>
+    </div>
+  </section>
+
+  <!-- ==================== BUILDING AND INNOVATING =================== -->
+  <section id="building" data-view="home">
+    <h2>Building and innovating</h2>
+    <p class="lede">I ran businesses before I trained models. The two have fed each other ever since.</p>
+    <ul class="built">
+      <li><b>2022 to present</b><div><strong>AI/ML Advisor</strong> to the same Forbes 30 Under 30 founder's startup.</div></li>
+      <li><b>2022</b><div><strong>Held four AI positions at once</strong> across startups, a bank and a consultancy.</div></li>
+      <li><b>2021</b><div><strong>Handpicked by a Forbes 30 Under 30 founder</strong> as one of the first people at his startup, reporting directly to him.</div></li>
+      <li><b>2018</b><div><strong>Raised €900K in asset finance for a London startup</strong> three months after moving to the city, with no prior finance experience, negotiating with high street banks and improving the terms several times.</div></li>
+      <li><b data-info="lambdaSatYear">[Year]</b><div><strong>Helped launch Lambda-sat from the ISS</strong> as volunteer project manager: a CubeSat testing space radiation conditions.</div></li>
+      <li><b>2004 to 2011</b><div><strong>Real estate investor & Partial owner</strong> of a construction and commercial company.</div></li>
+      <li><b>2003 to 2010</b><div><strong>Operations manager of a professional football club</strong> in the first and second Greek leagues, negotiating contracts.</div></li>
+      <li><b>2002 to 2011</b><div><strong>Ran three outlets</strong> of the then largest ice cream franchise in Greece.</div></li>
+    </ul>
+  </section>
+
+  <!-- =========================== RESEARCH =========================== -->
+  <section id="research" data-view="research">
+    <h2>Research</h2>
+    <p class="lede">Deep learning for traffic safety, at Santa Clara University.</p>
+
+    <div class="prose">
+      <!-- TEXT: the wording of this page is edited here -->
+      <p>I design deep learning architectures that learn how traffic moves through a city: the non-linear dynamics on each road, and the spatial dependencies between roads across an urban network.</p>
+      <p>The aim is road safety. Instead of detecting a crash after it happens, the models anticipate traffic anomalies early enough for something to be done about them.</p>
+      <p>I build and benchmark these architectures with distributed multi-GPU training on the university's HPC cluster.</p>
+    </div>
+
+    <div class="entry" style="margin-top:28px">
+      <h3>From Loop Detectors to Connected Vehicles: Hard-Braking Crash Prediction on Real Trajectories</h3>
+      <div class="meta"><span data-info="posterAuthors">[Your Name], [Co-author name]</span>. BayLearn ML Symposium, Santa Clara, October 2026</div>
+      <span class="tag" style="background-color: lightblue;">BayLearn ML Symposium 2026</span><span class="tag peer">Peer-reviewed abstract</span><span class="tag">Poster presentation</span>
+      <p style="margin-top:12px" data-info="posterSummary">[What the work found, in two or three sentences.]</p>
+      <p hidden data-info-show="posterLink"><a class="btn" href="poster.pdf" data-info-href="posterLink">Abstract submission</a></p>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <figure><img src="baylearn-1.jpg" alt="Presenting the poster at BayLearn 2026" onerror="this.closest('figure').remove()"><figcaption>Presenting at the BayLearn ML Symposium, October 2026</figcaption></figure>
+      <figure><img src="baylearn-2.jpg" alt="The poster" onerror="this.closest('figure').remove()"><figcaption>The poster</figcaption></figure>
+      <figure><img src="baylearn-3.jpg" alt="At the symposium" onerror="this.closest('figure').remove()"><figcaption>At the symposium</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ======================= GITHUB PROJECTS ====================== -->
+  <section id="github" data-view="github">
+    <h2>GitHub projects</h2>
+    <p class="lede">A selection of public repositories. More on <a href="https://github.com/your-handle" data-info-href="github">my GitHub profile</a>.</p>
+    <div class="cards" id="gh-cards">
+      <div class="card">
+        <h3><a href="#">Classifying images with a deep neural network</a></h3>
+        <p>Deep network image classifier.</p>
+        <span class="tag">Deep learning</span><span class="tag">Python</span>
+      </div>
+      <div class="card">
+        <h3><a href="#">Predicting company success</a></h3>
+        <p>Supervised models that predict whether a company succeeds.</p>
+        <span class="tag">Classification</span><span class="tag">Python</span>
+      </div>
+      <div class="card">
+        <h3><a href="#">Classifying planar data with a shallow neural network</a></h3>
+        <p>A one-hidden-layer network on non-linearly separable data.</p>
+        <span class="tag">Neural networks</span><span class="tag">Python</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HUGGING FACE SPACES =====================
+       Filled in from the huggingFaceSpaces list in my-info.js.
+       Empty list = no section and no menu link.
+       ============================================================== -->
+  <section id="huggingface" data-view="huggingface" data-optional="huggingface" hidden>
+    <h2>Hugging Face Spaces</h2>
+    <p class="lede">Live demos you can try in the browser.</p>
+    <div class="cards" id="hf-cards"></div>
+  </section>
+
+  <!-- ======================== PERSONAL PROJECTS ====================== -->
+  <section id="projects" data-view="projects">
+    <h2>Personal projects</h2>
+
+    <!-- TEXT: the Problem / Approach / Result wording is edited here; links are in my-info.js -->
+    <div class="flag" style="--c: var(--santaclara)">
+      <h3>Agentic question answering on financial reports</h3>
+      <dl>
+        <dt>Problem</dt><dd>Answering numerical questions about company financial reports over a multi-turn conversation, using the ConvFinQA dataset.</dd>
+        <dt>Approach</dt><dd>AI agents that retrieve the relevant figures and reason over them, served through an API with a chat interface and deployed in a container.</dd>
+        <dt>Result</dt><dd>A deployed app that is completely free to use, with an accompanying paper.</dd>
+      </dl>
+      <span class="tag">LangChain</span><span class="tag">Chroma</span><span class="tag">FastAPI</span><span class="tag">Chainlit</span><span class="tag">Docker</span><span class="tag">Hugging Face Spaces</span>
+        <p class="go" hidden data-info-show="flagshipLinks.financialQA"><a class="btn" href="#" data-info-href="flagshipLinks.financialQA">Try the live demo</a></p>
+    </div>
+
+    <div class="flag" style="--c: var(--london)">
+      <h3>Company research in seconds</h3>
+      <dl>
+        <dt>Problem</dt><dd>Researching a company properly takes hours of reading.</dd>
+        <dt>Approach</dt><dd>An LLM app on Llama, served through Groq for speed, with a simple web interface.</dd>
+        <dt>Result</dt><dd>Type any firm's name and get a research brief back in seconds.</dd>
+      </dl>
+      <span class="tag">Llama</span><span class="tag">Groq</span><span class="tag">Streamlit</span><span class="tag">Docker</span><span class="tag">Hugging Face Spaces</span>
+        <p class="go" hidden data-info-show="flagshipLinks.companyResearch"><a class="btn" href="#" data-info-href="flagshipLinks.companyResearch">Try the live demo</a></p>
+    </div>
+
+    <div class="flag" style="--c: var(--athens)">
+      <h3>Text-to-image and text-to-video architecture</h3>
+      <dl>
+        <dt>Problem</dt><dd data-info="textToImageProblem">Turning a written description into a matching image or short video, without training a separate model for each subject.</dd>
+        <dt>Approach</dt><dd>Generating images and videos from text prompts by combining CLIP with VQGAN, built in PyTorch.</dd>
+        <dt>Result</dt><dd data-info="textToImageResult">Type a prompt and get an image, or a short video, generated to match it.</dd>
+      </dl>
+      <span class="tag">CLIP</span><span class="tag">VQGAN</span><span class="tag">PyTorch</span>
+        <p class="go" hidden data-info-show="flagshipLinks.textToImage"><a class="btn" href="#" data-info-href="flagshipLinks.textToImage">See the project</a></p>
+    </div>
+
+    <h3 class="sub">More projects</h3>
+    <ul class="more">
+      <li><strong>RAG question answering on private documents</strong><span>LangChain, Chroma, Pinecone, Streamlit</span></li>
+      <li><strong>Multi-agent content creation workflow</strong><span>CrewAI, Llama, Groq</span></li>
+      <li><strong>Fine-tuning Llama 3.1 8B</strong><span>Unsloth, QLoRA</span></li>
+      <li><strong>Clothes inpainting with diffusion and segmentation</strong><span>Stable Diffusion, CLIPSeg, Segment Anything</span></li>
+      <li><strong>Face generation and morphing</strong><span>GAN, PyTorch</span></li>
+      <li><strong>Number image generation</strong><span>GAN, PyTorch</span></li>
+      <li><strong>Car price prediction</strong><span>Keras, XGBoost, Docker, Streamlit</span></li>
+      <li><strong>Handwriting recognition CNN, trained and deployed</strong><span>Keras, SageMaker</span></li>
+      <li><strong>TF-IDF with Spark on EMR</strong><span>PySpark, AWS EMR</span></li>
+      <li><strong>GPT-3.5 Turbo fine-tuning for proverb replies</strong><span>OpenAI</span></li>
+      <li><strong>Video summary generator</strong><span>Whisper, ChatGPT</span></li>
+      <li><strong>Zero-shot sentiment analysis with LLMs</strong><span>LLMs</span></li>
+      <li><strong>Custom chatbot</strong><span>LangChain, Streamlit</span></li>
+      <li><strong>Summarization app</strong><span>LangChain, ChatGPT</span></li>
+      <li><strong>AI-based book recommendations</strong><span>Recommenders</span></li>
+    </ul>
+  </section>
+
+  <!-- =========================== SKILLS =========================== -->
+  <section id="skills" data-view="skills">
+    <h2>Skills</h2>
+    <div class="skillsets">
+      <div class="skillset" style="--c: var(--ink)">
+        <h3>Programming</h3>
+        <ul><li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>plotly</li><li>SQL</li><li>JavaScript</li><li>PHP</li></ul>
+      </div>
+      <div class="skillset" style="--c: var(--london)">
+        <h3>Machine Learning, Deep Learning &amp; NLP</h3>
+        <ul><li>Deep Learning</li><li>Classification</li><li>Regression</li><li>Clustering</li><li>Sentiment analysis</li><li>Text classification</li><li>Topic modelling</li><li>NER</li><li>OCR</li><li>XGBoost</li><li>CLIP</li></ul>
+      </div>
+      <div class="skillset" style="--c: var(--santaclara)">
+        <h3>Generative AI &amp; Agents</h3>
+        <ul><li>Claude</li><li>OpenAI</li><li>Mistral</li><li>Llama</li><li>Ollama</li><li>Groq</li><li>LangChain</li><li>LlamaIndex</li><li>CrewAI</li><li>RAG</li><li>Agents</li><li>Fine-tuning</li><li>QLoRA</li><li>Unsloth</li><li>Quantization</li><li>Pinecone</li><li>Chroma</li><li>TruLens</li><li>Hugging Face</li><li>Microsoft Foundry</li><li>GANs</li><li>Stable Diffusion</li><li>VQGAN</li><li>Segment Anything</li></ul>
+      </div>
+      <div class="skillset" style="--c: var(--athens)">
+        <h3>HPC, Cloud &amp; MLOps</h3>
+        <ul><li>Slurm</li><li>Distributed multi-GPU training</li><li>AWS SageMaker</li><li>EC2</li><li>S3</li><li>Glue</li><li>EMR</li><li>Azure</li><li>PySpark</li><li>Terraform</li></ul>
+      </div>
+      <div class="skillset" style="--c: #2F7D55">
+        <h3>Engineering Tools</h3>
+        <ul><li>Jupyter Notebook</li><li>Copilot</li><li>Colab</li><li>Git</li><li>GitLab</li><li>Docker</li><li>Streamlit</li><li>W&amp;B</li><li>FastAPI</li><li>Swagger</li><li>WordPress</li><li>Dataiku</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SPOKEN LANGUAGES =====================
+       PICTURES: each language shows its pictures fused into one band (they
+       overlap and fade into each other automatically). Upload
+       pictures with these names next to this file (any you leave out are
+       simply not shown):
+         greek-1.jpg   the Parthenon          greek-2.jpg   the Antikythera mechanism
+         greek-3.jpg   Aristotle, a painting  greek-4.jpg   an F-4 Phantom
+         english-1.jpg the HP Garage          english-2.jpg Alexandra Palace transmitter
+         german-1.jpg  German science         german-2.jpg  German nature
+         italian-1.jpg Roman law              italian-2.jpg Raphael's School of Athens
+       ============================================================== -->
+  <section id="languages" data-view="languages">
+    <h2>Spoken languages</h2>
+    <div class="langs wide">
+      <div class="lang" style="--c: var(--athens)">
+        <div>
+          <h3>Greek</h3>
+          <div class="level">Native</div>
+          <p>Mother tongue</p>
+        </div>
+        <div class="weave">
+          <img src="greek-1.jpg" alt="The Parthenon" onerror="this.remove()">
+          <img src="greek-2.jpg" alt="The Antikythera mechanism" onerror="this.remove()">
+          <img src="greek-3.jpg" alt="Aristotle, in a painting" onerror="this.remove()">
+          <img src="greek-4.jpg" alt="An F-4 Phantom" onerror="this.remove()">
+        </div>
+      </div>
+      <div class="lang" style="--c: var(--london)">
+        <div>
+          <h3>English</h3>
+          <div class="level">Fluent, C2</div>
+          <p>Cambridge Proficiency</p>
+        </div>
+        <div class="weave">
+          <img src="english-1.jpg" alt="The HP Garage in Palo Alto" onerror="this.remove()">
+          <img src="english-2.jpg" alt="The Alexandra Palace transmitter in London" onerror="this.remove()">
+        </div>
+      </div>
+      <div class="lang" style="--c: var(--santaclara)">
+        <div>
+          <h3>German</h3>
+          <div class="level">Proficient, C1</div>
+          <p>ZMP (Zentrale Mittelstufenprüfung)</p>
+        </div>
+        <div class="weave">
+          <img src="german-1.jpg" alt="German science" onerror="this.remove()">
+          <img src="german-2.jpg" alt="German nature" onerror="this.remove()">
+        </div>
+      </div>
+      <div class="lang" style="--c: #2F7D55">
+        <div>
+          <h3>Italian</h3>
+          <div class="level">Basics</div>
+          <p>The basics, from <span id="brother">my brother ILIAS</span></p>
+        </div>
+        <div class="weave">
+          <img src="italian-1.jpg" alt="Roman law" onerror="this.remove()">
+          <img src="italian-2.jpg" alt="Raphael's School of Athens" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= RECOMMENDATIONS ======================
+       Filled in from the recommendations list in my-info.js.
+       ============================================================== -->
+  <section id="recommendations" data-view="recommendations">
+    <h2>Recommendations</h2>
+    <p class="lede">From people I have worked with, as they appear on my LinkedIn profile.</p>
+    <div class="recs wide" id="recs">
+      <figure class="rec"><img src="rec-1.jpg" alt="LinkedIn recommendation from [Name]" onerror="this.closest('figure').remove()"><figcaption><span class="person">[Name]</span><span class="role">[Role]</span><span class="org">[Company]</span></figcaption></figure>
+      <figure class="rec"><img src="rec-2.jpg" alt="LinkedIn recommendation from [Name]" onerror="this.closest('figure').remove()"><figcaption><span class="person">[Name]</span><span class="role">[Role]</span><span class="org">[Company]</span></figcaption></figure>
+      <figure class="rec"><img src="rec-3.jpg" alt="LinkedIn recommendation from [Name]" onerror="this.closest('figure').remove()"><figcaption><span class="person">[Name]</span><span class="role">[Role]</span><span class="org">[Company]</span></figcaption></figure>
+      <figure class="rec"><img src="rec-4.jpg" alt="LinkedIn recommendation from [Name]" onerror="this.closest('figure').remove()"><figcaption><span class="person">[Name]</span><span class="role">[Role]</span><span class="org">[Company]</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- =========================== CONTACT ========================== -->
+  <section id="contact" data-view="home">
+    <h2>Contact</h2>
+    <div class="box">
+      <dl>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/your-handle" data-info-href="linkedin" data-info-urltext="linkedin">linkedin.com/in/your-handle</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/your-handle" data-info-href="github" data-info-urltext="github">github.com/your-handle</a></dd>
+        <dt>Location</dt><dd data-info="location">Bay Area, California</dd>
+      </dl>
+    </div>
+    <footer>© <span id="year">2026</span> <span data-info="name">Your Name</span></footer>
+  </section>
+
+</div>
+</main>
+
+<script src="my-info.js"></script>
+<script>
+  /* ---------------- Fill the page from my-info.js ----------------
+     If my-info.js is missing, the placeholder text in this file stays. */
+  const INFO = window.MY_INFO;
+  const get = path => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), INFO);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+  function card(item) {
+    const c = el('div', 'card'), h = el('h3');
+    if (item.url) { const a = el('a', '', item.name); a.href = item.url; h.appendChild(a); } else h.textContent = item.name;
+    c.appendChild(h);
+    if (item.about) c.appendChild(el('p', '', item.about));
+    (item.tags || []).forEach(t => c.appendChild(el('span', 'tag', t)));
+    return c;
+  }
+  function figure(cls, file, alt) {
+    const f = el('figure', cls), img = el('img');
+    img.src = file; img.alt = alt; img.onerror = () => f.remove();
+    f.appendChild(img); return f;
+  }
+
+  if (INFO) {
+    INFO.posterAuthors = [INFO.name, INFO.posterCoAuthors].filter(Boolean).join(', ');
+    document.title = INFO.name + ' | ' + INFO.headline;
+
+    document.querySelectorAll('[data-info]').forEach(e => { const v = get(e.dataset.info); if (v != null) e.textContent = v; });
+    document.querySelectorAll('[data-info-href]').forEach(e => { const v = get(e.dataset.infoHref); if (v) e.href = v; });
+    document.querySelectorAll('[data-info-urltext]').forEach(e => {
+      const v = get(e.dataset.infoUrltext); if (v) e.textContent = v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    });
+    document.querySelectorAll('[data-info-show]').forEach(e => { e.hidden = !get(e.dataset.infoShow); });
+
+    const photo = document.getElementById('portrait');
+    if (photo) {
+      if (INFO.photo) { photo.src = INFO.photo; photo.className = 'portrait ' + (INFO.photoStyle === 'round' ? 'round' : 'wide'); photo.alt = 'Portrait of ' + INFO.name; }
+      else photo.remove();
+    }
+
+    const bro = document.getElementById('brother');
+    if (bro && INFO.brotherLinkedin) { const a = el('a', '', bro.textContent); a.href = INFO.brotherLinkedin; bro.replaceChildren(a); }
+
+    if (Array.isArray(INFO.githubProjects)) document.getElementById('gh-cards').replaceChildren(...INFO.githubProjects.map(card));
+
+    if (Array.isArray(INFO.researchPhotos)) document.getElementById('gallery').replaceChildren(...INFO.researchPhotos.map(p => {
+      const f = figure('', p.file, p.caption || ''); f.appendChild(el('figcaption', '', p.caption)); return f;
+    }));
+
+    if (Array.isArray(INFO.recommendations)) document.getElementById('recs').replaceChildren(...INFO.recommendations.map(r => {
+      const f = figure('rec', r.screenshot, 'LinkedIn recommendation from ' + r.name), cap = el('figcaption');
+      cap.append(el('span', 'person', r.name), el('span', 'role', r.role), el('span', 'org', r.company));
+      f.appendChild(cap); return f;
+    }));
+
+    const spaces = INFO.huggingFaceSpaces || [];
+    if (spaces.length) {
+      document.getElementById('hf-cards').replaceChildren(...spaces.map(card));
+      document.querySelectorAll('[data-optional="huggingface"]').forEach(e => e.hidden = false);
+    }
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Navigation: home sections scroll; GitHub, projects, skills and languages open as their own page
+  const sections = [...document.querySelectorAll('main section[data-view]')];
+  const links = [...document.querySelectorAll('.side nav a')];
+  const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const mark = id => links.forEach(a => a.classList.toggle('here', a === byId[id]));
+  let view = 'home';
+
+  function route() {
+    const target = document.getElementById(location.hash.slice(1));
+    const sec = target && target.closest('section[data-view]');
+    view = sec && !sec.hidden ? sec.dataset.view : 'home';
+    sections.forEach(s => s.classList.toggle('off', s.dataset.view !== view));
+    if (view !== 'home') { mark(view); window.scrollTo(0, 0); }
+    else if (sec && sec.id !== 'home') sec.scrollIntoView();
+    else { mark('home'); window.scrollTo(0, 0); }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting && view === 'home') mark(e.target.id); });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.filter(s => s.dataset.view === 'home').forEach(s => io.observe(s));
+  }
+</script>
+</body>
+</html>
