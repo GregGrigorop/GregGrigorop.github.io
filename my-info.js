@@ -33,7 +33,7 @@ window.MY_INFO = {
 
   /* ---------------- Photo ---------------- */
 
-  photo: "photo.jpg",    // file name of your picture, uploaded next to index.html; "" = no photo
+  photo: "images/photo.jpg",    // file name of your picture, uploaded next to index.html; "" = no photo
   photoStyle: "round",    // "wide" = banner above your name; "round" = round portrait at the top right
 
 
@@ -57,9 +57,9 @@ window.MY_INFO = {
   // Pictures on the Research page. The first one is shown large.
   // A picture you have not uploaded yet is simply not shown.
   researchPhotos: [
-    { file: "baylearn-1.jpg", caption: "Presenting at the BayLearn ML Symposium, October 2026" },
-    { file: "baylearn-2.jpg", caption: "The poster" },
-    { file: "baylearn-3.jpg", caption: "At the symposium" },
+    { file: "images/baylearn-1.jpg", caption: "Presenting at the BayLearn ML Symposium, October 2026" },
+    { file: "images/baylearn-2.jpg", caption: "The poster" },
+    { file: "images/baylearn-3.jpg", caption: "At the symposium" },
   ],
 
 
@@ -112,10 +112,10 @@ window.MY_INFO = {
   // One line per LinkedIn screenshot, uploaded next to index.html.
   // A screenshot you have not uploaded yet is simply not shown.
   recommendations: [
-    { screenshot: "rec-1.jpg", name: "Husayn Kassai", role: "CEO & Founder (Forbes 30U30)", company: "ollo" },
-    { screenshot: "rec-2.jpg", name: "Miguel Brito", role: "Senior ML Engineer", company: "HubSpot" },
-    { screenshot: "rec-3.jpg", name: "Hugo Delgado", role: "Senior DevOps Engineer", company: "Veeam Software" },
-    { screenshot: "rec-4.jpg", name: "Daniel Tudorica", role: "Marine Manager", company: "Dry Bulk Shipping Group" },
+    { screenshot: "images/rec-1.jpg", name: "Husayn Kassai", role: "CEO & Founder (Forbes 30U30)", company: "ollo" },
+    { screenshot: "images/rec-2.jpg", name: "Miguel Brito", role: "Senior ML Engineer", company: "HubSpot" },
+    { screenshot: "images/rec-3.jpg", name: "Hugo Delgado", role: "Senior DevOps Engineer", company: "Veeam Software" },
+    { screenshot: "images/rec-4.jpg", name: "Daniel Tudorica", role: "Marine Manager", company: "Dry Bulk Shipping Group" },
   ],
 
 };
